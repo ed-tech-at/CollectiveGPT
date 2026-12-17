@@ -1,6 +1,6 @@
-FROM nginx:1.29-alpine AS builder
+FROM nginx:stable-alpine AS builder
 
-ENV NCHAN_VERSION 1.3.8
+ENV NCHAN_VERSION 1.3.9
 
 RUN wget "http://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz" -O nginx.tar.gz && \
     apk add --virtual .build-deps \
@@ -27,7 +27,7 @@ RUN CONFARGS=$(nginx -V 2>&1 | sed -n -e 's/^.*arguments: //p') \
     ./configure --with-compat $CONFARGS --add-dynamic-module=$NCHANDIR && \
     make && make install
 
-FROM nginx:1.29-alpine-slim
+FROM nginx:stable-alpine-slim
 
 COPY --from=builder /usr/local/nginx/modules/ngx_nchan_module.so /usr/local/nginx/modules/ngx_nchan_module.so
 
